@@ -1,11 +1,11 @@
 """
 旅游AI助手（A2A客户端）
 """
-
+import asyncio
 
 class TravelAgent:
 
-    def execute(self, query):
+    async def execute(self, query):
         """处理用户的问题"""
         book_flight_res = "北京到巴黎，上午10:00出发，机票价格是：3000元，座位类别是：商务座"
         book_hotel_res = "北京到巴黎，入住时间是：2021-01-01，退房时间是：2021-01-05，酒店价格是：5000元"
@@ -14,5 +14,5 @@ class TravelAgent:
 
 if __name__ == '__main__':
     agent = TravelAgent()
-    res = agent.execute("我在北京，帮我规划一次去巴黎的旅行")
+    res = asyncio.run(agent.execute("我在北京，帮我规划一次去巴黎的旅行"))
     print(res)
